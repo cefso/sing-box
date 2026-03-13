@@ -411,39 +411,18 @@
         "outbound": "🔍 Bing"
       },
       {
-        "type": "logical",
-        "mode": "and",
-        "rules": [
-          {
-            "domain": [
-              "st.cefso.online"
-            ],
-            "port": [
-              8000
-            ],
-            "wifi_ssid": [
-              "cefso-home_5G"
-            ],
-            "outbound": "🎯 全球直连",
-            "action": "route"
-          }
-        ]
+        "action": "route",
+        "rule_set": [
+          "local-ssid"
+        ],
+        "outbound": "🎯 全球直连"
       },
       {
-        "type": "logical",
-        "mode": "and",
-        "rules": [
-          {
-            "domain": [
-              "st.cefso.online"
-            ],
-            "port": [
-              8000
-            ],
-            "outbound": "本地节点",
-            "action": "route"
-          }
-        ]
+        "action": "route",
+        "rule_set": [
+          "local"
+        ],
+        "outbound": "本地节点"
       },
       {
         "action": "sniff",
@@ -665,6 +644,31 @@
         "url": "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/geolocation-!cn.srs",
         "format": "binary",
         "download_detour": "🚀 节点选择"
+      },
+      {
+        "tag": "local",
+        "type": "inline",
+        "rules": [
+          {
+            "domain": [
+              "st.cefso.online"
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "local-ssid",
+        "type": "inline",
+        "rules": [
+          {
+            "domain": [
+              "st.cefso.online"
+            ],
+            "wifi_ssid": [
+              "cefso-home_5G"
+            ]
+          }
+        ]
       }
     ],
     "auto_detect_interface": true,
